@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: theme("colors.paper");
+  color: theme("colors.ink");
+}
+
+html.dark body {
+  background-color: theme("colors.ink");
+  color: theme("colors.paper");
+}
+
+::selection {
+  background-color: theme("colors.signal");
+  color: theme("colors.ink");
+}
+
+.data-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.data-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.data-scroll::-webkit-scrollbar-thumb {
+  background-color: theme("colors.wire");
+  border-radius: 3px;
+}
+html.dark .data-scroll::-webkit-scrollbar-thumb {
+  background-color: theme("colors.wireLight");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.signal");
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
